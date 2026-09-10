@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        @layer base {
+
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                overscroll-behavior: none;
+            }
+
+            main>:first-child {
+                margin-top: 0 !important;
+            }
+
+            main>:last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* ===== Premium Motion + Responsive Enhancements ===== */
+        html { scroll-behavior: smooth; }
+        body { overflow-x: hidden; }
+
+        ::selection { background: #a9f3c5; color: #002111; }
+
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; width: 0%; height: 3px;
+            background: linear-gradient(90deg, #10B981, #F59E0B);
+            z-index: 100; transform-origin: left center; pointer-events: none;
+            box-shadow: 0 0 14px rgba(16,185,129,.55);
+        }
+
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(42px) scale(.985);
+            filter: blur(2px);
+            transition: opacity .8s cubic-bezier(.22,1,.36,1),
+                        transform .8s cubic-bezier(.22,1,.36,1),
+                        filter .8s ease;
+            will-change: opacity, transform, filter;
+        }
+        [data-reveal="left"] { transform: translateX(55px); }
+        [data-reveal="right"] { transform: translateX(-55px); }
+        [data-reveal="zoom"] { transform: scale(.9); }
+        [data-reveal].is-visible { opacity: 1; transform: none; filter: blur(0); }
+
+        .stagger-item {
+            opacity: 0; transform: translateY(28px);
+            transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1);
+        }
+        .is-visible .stagger-item { opacity: 1; transform: none; }
+        .is-visible .stagger-item:nth-child(1) { transition-delay: .05s; }
+        .is-visible .stagger-item:nth-child(2) { transition-delay: .11s; }
+        .is-visible .stagger-item:nth-child(3) { transition-delay: .17s; }
+        .is-visible .stagger-item:nth-child(4) { transition-delay: .23s; }
+        .is-visible .stagger-item:nth-child(5) { transition-delay: .29s; }
+        .is-visible .stagger-item:nth-child(6) { transition-delay: .35s; }
+        .is-visible .stagger-item:nth-child(7) { transition-delay: .41s; }
+        .is-visible .stagger-item:nth-child(8) { transition-delay: .47s; }
+        .is-visible .stagger-item:nth-child(9) { transition-delay: .53s; }
+        .is-visible .stagger-item:nth-child(10) { transition-delay: .59s; }
+        .is-visible .stagger-item:nth-child(11) { transition-delay: .65s; }
+        .is-visible .stagger-item:nth-child(12) { transition-delay: .71s; }
+
+        .motion-card { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease, border-color .45s ease; }
+        .motion-card:hover { transform: translateY(-8px); box-shadow: 0 20px 45px rgba(15,23,42,.12); }
+        .motion-card:hover .material-symbols-outlined { transform: scale(1.08); }
+        .motion-card .material-symbols-outlined { transition: transform .4s cubic-bezier(.22,1,.36,1); }
+
+        .hero-float { animation: heroFloat 7s ease-in-out infinite; }
+        .hero-float-slow { animation: heroFloat 10s ease-in-out infinite reverse; }
+        @keyframes heroFloat { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(0,-16px,0) scale(1.04); } }
+
+        .pulse-soft { animation: pulseSoft 2.8s ease-in-out infinite; }
+        @keyframes pulseSoft { 0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,.15); } 50% { box-shadow: 0 0 0 12px rgba(16,185,129,0); } }
+
+        .search-panel { transition: transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s ease; }
+        .search-panel:hover { transform: translateY(-4px); box-shadow: 0 28px 65px rgba(0,0,0,.22); }
+        .quick-pill { transition: transform .25s ease, background-color .25s ease, color .25s ease; }
+        .quick-pill:hover { transform: translateY(-2px) scale(1.03); }
+
+        .mobile-menu {
+            max-height: 0; opacity: 0; overflow: hidden; pointer-events: none;
+            transition: max-height .45s cubic-bezier(.22,1,.36,1), opacity .3s ease;
+        }
+        .mobile-menu.open { max-height: 620px; opacity: 1; pointer-events: auto; }
+
+        .section-divider { position: relative; }
+        .section-divider::before {
+            content: ''; position: absolute; top: 0; left: 50%; width: 70px; height: 3px;
+            transform: translateX(-50%) scaleX(0); transform-origin: center;
+            background: linear-gradient(90deg,#10B981,#F59E0B); border-radius: 99px;
+            transition: transform 1s cubic-bezier(.22,1,.36,1) .15s;
+        }
+        .section-divider.is-visible::before { transform: translateX(-50%) scaleX(1); }
+
+        @media (max-width: 1023px) {
+            header .px-margin { padding-left: 1rem; padding-right: 1rem; }
+            main { padding-top: 100px !important; }
+            .hero-content-title { font-size: clamp(2rem, 8vw, 3rem) !important; line-height: 1.2 !important; }
+        }
+        @media (max-width: 767px) {
+            .px-margin { padding-left: 1rem; padding-right: 1rem; }
+            section { scroll-margin-top: 96px; }
+            .section-divider { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
+            .hero-mobile-tight { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
+            .hero-mobile-tight .max-w-7xl { padding-left: 1rem; padding-right: 1rem; }
+            .search-panel { border-radius: 1rem; padding: .7rem !important; }
+            .trust-grid { grid-template-columns: 1fr !important; }
+            .mobile-stack-actions { flex-direction: column; align-items: stretch !important; }
+            .mobile-stack-actions > a { width: 100%; justify-content: center; }
+            .company-card-actions { grid-template-columns: 1fr !important; }
+            .footer-bottom-links { flex-wrap: wrap; justify-content: center; }
+            [data-reveal="left"], [data-reveal="right"] { transform: translateY(34px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+            [data-reveal], .stagger-item { opacity: 1 !important; transform: none !important; filter: none !important; }
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+        id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-fixed-dim": "#8ed6aa", "secondary-container": "#fe932c", "primary-container": "#0d5c3a", "on-tertiary-fixed": "#002113", "gold-amber": "#F59E0B", "tertiary-container": "#005c3e", "mint-vibrant": "#10B981", "inverse-surface": "#283044", "on-secondary": "#ffffff", "on-background": "#131b2e", "surface-container-high": "#e2e7ff", "on-secondary-fixed": "#2f1500", "primary": "#004328", "on-secondary-container": "#663500", "on-tertiary": "#ffffff", "surface-variant": "#dae2fd", "inverse-primary": "#8ed6aa", "error-container": "#ffdad6", "slate-50": "#F8FAFC", "secondary-fixed": "#ffdcc3", "on-error-container": "#93000a", "emerald-primary": "#0D5C3A", "on-surface": "#131b2e", "emerald-deep": "#0A462C", "secondary-fixed-dim": "#ffb77d", "surface-container-lowest": "#ffffff", "surface-container-low": "#f2f3ff", "error": "#ba1a1a", "on-surface-variant": "#404942", "on-error": "#ffffff", "slate-900": "#0F172A", "slate-500": "#64748B", "surface-bright": "#faf8ff", "tertiary-fixed": "#6ffbbe", "inverse-on-surface": "#eef0ff", "surface-container-highest": "#dae2fd", "secondary": "#904d00", "background": "#faf8ff", "on-primary-fixed": "#002111", "outline-variant": "#bfc9c0", "surface-dim": "#d2d9f4", "on-secondary-fixed-variant": "#6e3900", "on-tertiary-container": "#49da9f", "surface": "#faf8ff", "emerald-surface": "#F0FDF4", "gold-syrian": "#D97706", "gold-surface": "#FFFBEB", "on-primary-fixed-variant": "#005232", "surface-tint": "#226b47", "on-primary-container": "#8ad2a7", "tertiary-fixed-dim": "#4edea3", "outline": "#707971", "primary-fixed": "a9f3c5", "slate-200": "#E2E8F0", "on-tertiary-fixed-variant": "#005236", "surface-white": "#FFFFFF", "slate-700": "#334155", "tertiary": "#00422b", "on-primary": "#ffffff", "surface-container": "#eaedff" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin-mobile": "1rem", "space-sm": "0.5rem", "margin": "2rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "gutter-mobile": "0.75rem", "gutter": "1.5rem", "space-xl": "2.5rem", "space-md": "1rem" }, "fontFamily": { "body-lg": ["Inter", "IBM Plex Sans Arabic", "sans-serif"], "headline-lg": ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"], "label-lg": ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"], "label-sm": ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"], "body-sm": ["Inter", "IBM Plex Sans Arabic", "sans-serif"], "body-md": ["Inter", "IBM Plex Sans Arabic", "sans-serif"], "display-hero": ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"], "headline-sm": ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"], "headline-md": ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"], "headline-xl": ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"], "display-hero-mobile": ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"], "headline-xl-mobile": ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"], "label-md": ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"] }, "fontSize": { "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "display-hero": ["40px", { "lineHeight": "52px", "fontWeight": "700" }], "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "headline-xl": ["32px", { "lineHeight": "42px", "fontWeight": "700" }], "display-hero-mobile": ["28px", { "lineHeight": "38px", "fontWeight": "700" }], "headline-xl-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }] } } } }</script>
+</head>
+
+<body
+    class="bg-slate-50 font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+    <header
+        class="fixed top-0 inset-x-0 z-50 bg-surface-white/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(15,23,42,0.06)]">
+        <div class="bg-primary text-on-primary font-label-sm text-label-sm">
+            <div class="w-full px-margin flex items-center justify-between h-9 overflow-hidden">
+                <div class="flex items-center gap-space-md">
+                    <div class="flex items-center gap-space-xs text-primary-fixed"><span
+                            class="material-symbols-outlined text-[15px]">visibility</span><span>25,413,102+ زائر</span>
+                    </div><span class="opacity-30">|</span><a
+                        class="flex items-center gap-space-xs hover:text-primary-fixed transition-colors"
+                        href="https://wa.me/963993357111" target="_blank"><span
+                            class="material-symbols-outlined text-[15px]">chat</span><span dir="ltr">+963 993 357
+                            111</span></a><span class="opacity-30 hidden sm:inline">|</span><a
+                        class="hidden sm:flex items-center gap-space-xs hover:text-primary-fixed transition-colors"
+                        href="#"><span class="material-symbols-outlined text-[15px]">send</span><span>قناة
+                            التيليغرام</span></a>
+                </div>
+                <div class="flex items-center gap-space-md">
+                    <div class="hidden md:flex items-center gap-space-sm"><a
+                            class="flex items-center gap-space-xs px-space-xs py-0.5 rounded bg-white/10 hover:bg-white/20 transition-colors"
+                            href="#"><span class="material-symbols-outlined text-[14px]">download</span><span>تحميل
+                                الدليل PDF</span></a><a
+                            class="flex items-center gap-space-xs px-space-xs py-0.5 rounded bg-white/10 hover:bg-white/20 transition-colors"
+                            href="#"><span class="material-symbols-outlined text-[14px]">description</span><span>الملف
+                                التعريفي</span></a></div><span class="opacity-30 hidden md:inline">|</span>
+                    <div class="flex items-center gap-space-xs"><span
+                            class="material-symbols-outlined text-[15px]">language</span><a
+                            class="hover:text-primary-fixed transition-colors font-bold" href="#">العربية</a><span
+                            class="opacity-50">/</span><a class="hover:text-primary-fixed transition-colors opacity-80"
+                            href="#">EN</a></div>
+                </div>
+            </div>
+        </div>
+        <div class="w-full px-margin h-20 flex items-center justify-between gap-space-md">
+            <div class="flex items-center gap-space-md"><img alt="DaleelSy Modern Logo"
+                    class="h-10 w-auto object-contain"
+                    src="https://lh3.googleusercontent.com/aida/AEtjO1Vb-2VzCfZCTkRWd-owaENjpDa6WYlN1rfgZCb-W8qNtz9WrzorEAiT-LQy6QKbwRk6IhKLBMMNlNtan2mkgus37Y5sFktKstob7BmM9bky2tc7RvD9f8GWoMWu3XsvQ9yGfXwTPqQDN3eX-4MUpA8HcpeuJcGOWk48GRJ3Qf3hfP3A1zFUB8cn44beXhzBlejHboYZFxWxeQ4cKcpRPiIGAqIVagBwGAUIEU2c4_1L8BqhYYuqm1P7Dg" />
+                <div class="hidden xl:flex flex-col"><span
+                        class="font-headline-sm text-headline-sm text-primary tracking-tight leading-none">دليل
+                        سوريا</span><span class="font-label-sm text-label-sm text-slate-500 mt-1">المرجع التجاري
+                        والصناعي الشامل</span></div>
+            </div>
+            <nav class="hidden lg:flex items-center gap-space-lg font-label-md text-label-md"
+                data-active-classes="text-primary font-bold"><a aria-current="page"
+                    class="transition-colors py-2 text-primary font-bold" data-path="home" href="#">الرئيسية</a><a
+                    class="text-on-surface-variant hover:text-on-surface transition-colors py-2"
+                    data-path="companies-directory" href="#">الشركات</a><a
+                    class="text-on-surface-variant hover:text-on-surface transition-colors py-2"
+                    data-path="categories-and-industries" href="#">التصنيفات والقطاعات</a><a
+                    class="text-on-surface-variant hover:text-on-surface transition-colors py-2"
+                    data-path="provinces-and-cities" href="#">دليل المحافظات</a><a
+                    class="text-on-surface-variant hover:text-on-surface transition-colors py-2"
+                    data-path="featured-and-vip" href="#">الشركات المميزة VIP</a><a
+                    class="text-on-surface-variant hover:text-on-surface transition-colors py-2"
+                    data-path="articles-and-insights" href="#">المقالات والأخبار</a><a
+                    class="text-on-surface-variant hover:text-on-surface transition-colors py-2" data-path="about"
+                    href="#">عن الدليل</a><a
+                    class="text-on-surface-variant hover:text-on-surface transition-colors py-2" data-path="contact"
+                    href="#">اتصل بنا</a></nav>
+            <div class="flex items-center gap-space-md"><a
+                    class="hidden sm:inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-emerald-primary text-on-primary font-label-md text-label-md shadow-[0_4px_14px_rgba(13,92,58,0.2)] hover:bg-emerald-deep transition-all"
+                    data-path="add-company" href="#"><span
+                        class="material-symbols-outlined text-[18px]">add_business</span><span>أضف شركتك
+                        مجاناً</span></a>
+                <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span
+                        class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><button
+                    class="lg:hidden flex items-center justify-center text-on-surface p-1.5 rounded-lg hover:bg-slate-200 transition-colors"><span
+                        class="material-symbols-outlined text-[24px]">menu</span></button>
+            </div>
+        </div>
+    </header>
+    <div id="mobileMenu" class="mobile-menu lg:hidden fixed top-[116px] inset-x-0 z-40 bg-white/98 backdrop-blur-xl border-b border-slate-200 shadow-xl">
+        <nav class="px-4 py-4 grid gap-1 font-label-md text-label-md">
+            <a href="#" class="mobile-nav-link px-4 py-3 rounded-lg hover:bg-emerald-surface text-slate-700 hover:text-emerald-primary transition-all">الرئيسية</a>
+            <a href="#companies" class="mobile-nav-link px-4 py-3 rounded-lg hover:bg-emerald-surface text-slate-700 hover:text-emerald-primary transition-all">الشركات</a>
+            <a href="#categories" class="mobile-nav-link px-4 py-3 rounded-lg hover:bg-emerald-surface text-slate-700 hover:text-emerald-primary transition-all">التصنيفات والقطاعات</a>
+            <a href="#provinces" class="mobile-nav-link px-4 py-3 rounded-lg hover:bg-emerald-surface text-slate-700 hover:text-emerald-primary transition-all">دليل المحافظات</a>
+            <a href="#articles" class="mobile-nav-link px-4 py-3 rounded-lg hover:bg-emerald-surface text-slate-700 hover:text-emerald-primary transition-all">المقالات والأخبار</a>
+            <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-lg hover:bg-emerald-surface text-slate-700 hover:text-emerald-primary transition-all">اتصل بنا</a>
+            <a href="#add-company" class="mobile-nav-link mt-2 px-4 py-3 rounded-lg bg-emerald-primary text-white text-center hover:bg-emerald-deep transition-all">أضف شركتك مجاناً</a>
+        </nav>
+    </div>
+    <main class="w-full pt-[116px] bg-slate-50 min-h-screen">
+        <div class="flex flex-col w-full">
+            <!-- Top Ambient Banner Ribbon -->
+            <div class="w-full bg-emerald-deep text-on-primary py-2.5 px-margin text-center">
+                <div
+                    class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-space-sm font-label-sm text-label-sm">
+                    <div class="flex items-center gap-space-xs">
+                        <span class="inline-flex w-2 h-2 rounded-full bg-mint-vibrant animate-pulse"></span>
+                        <span class="font-bold text-primary-fixed">المنصة الوطنية المعتمدة للأعمال والشركات السورية منذ
+                            2012</span>
+                        <span class="text-white/40 mx-1">•</span>
+                        <span class="text-white/80">تحديثات السجل التجاري الربع سنوي لعام 2025/2026 متوفرة الآن</span>
+                    </div>
+                    <div class="flex items-center gap-space-md text-white/90">
+                        <span class="flex items-center gap-1"><span
+                                class="material-symbols-outlined text-[15px] text-gold-amber">verified</span> توثيق
+                            مباشر للشركات</span>
+                        <span class="text-white/30">|</span>
+                        <a class="underline underline-offset-4 hover:text-primary-fixed transition-colors"
+                            href="#directories">تحميل الفهرس السنوي PDF</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Hero Section with Deep Heritage Modern Pattern -->
+            <section id="home" data-reveal="zoom" class="section-divider relative w-full bg-primary text-on-primary overflow-hidden py-16 lg:py-24 hero-mobile-tight">
+                <!-- Subtle Background Ornamentation -->
+                <div class="absolute inset-0 opacity-10 pointer-events-none">
+                    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <pattern height="48" id="levant-grid" patternunits="userSpaceOnUse" width="48">
+                                <path d="M 48 0 L 0 48 M 0 0 L 48 48" fill="none" stroke="currentColor"
+                                    stroke-width="0.75"></path>
+                                <circle cx="24" cy="24" fill="currentColor" r="2"></circle>
+                            </pattern>
+                        </defs>
+                        <rect fill="url(#levant-grid)" height="100%" width="100%"></rect>
+                    </svg>
+                </div>
+                <!-- Soft Emerald Radial Glows -->
+                <div
+                    class="hero-float absolute -top-32 right-10 w-96 h-96 rounded-full bg-mint-vibrant/15 blur-3xl pointer-events-none">
+                </div>
+                <div
+                    class="hero-float-slow absolute -bottom-24 left-10 w-80 h-80 rounded-full bg-gold-syrian/20 blur-3xl pointer-events-none">
+                </div>
+                <div class="relative max-w-7xl mx-auto px-margin">
+                    <!-- Top Eyebrow Tag -->
+                    <div class="flex items-center justify-center mb-6">
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-white/10 backdrop-blur-md shadow-sm">
+                            <span class="material-symbols-outlined text-gold-amber text-[18px]">verified_user</span>
+                            <span class="font-label-sm text-label-sm text-primary-fixed tracking-wide">المرجع التجاري
+                                والصناعي الرسمي الأول في سوريا</span>
+                            <span class="px-2 py-0.5 rounded bg-emerald-primary text-[10px] text-white font-bold">2012 -
+                                2026</span>
+                        </div>
+                    </div>
+                    <!-- Main Headline & Narrative -->
+                    <div class="text-center max-w-4xl mx-auto mb-10 space-y-4">
+                        <h1 class="font-display-hero text-display-hero text-surface-white leading-tight">
+                            اكتشف الشركات والمصانع والخدمات في سوريا
+                        </h1>
+                        <p
+                            class="font-body-lg text-body-lg text-slate-200 max-w-3xl mx-auto font-normal leading-relaxed">
+                            الدليل التجاري والصناعي الأضخم للمنشآت الاقتصادية ومزودي الخدمات في كافة المحافظات السورية.
+                            أكثر من 25 مليون زيارة ومئات القطاعات المتخصصة بين يديك.
+                        </p>
+                    </div>
+                    <!-- Unified Smart Search Bar Panel -->
+                    <div class="search-panel max-w-5xl mx-auto bg-surface-white rounded-xl shadow-2xl p-3 md:p-4 text-on-surface">
+                        <form class="grid grid-cols-1 md:grid-cols-12 gap-2" id="heroSearchForm"
+                            onsubmit="event.preventDefault(); triggerSearchAlert();">
+                            <!-- Keyword Input -->
+                            <div class="md:col-span-5 relative flex items-center bg-slate-50 rounded-lg">
+                                <span
+                                    class="material-symbols-outlined text-slate-400 absolute right-3 pointer-events-none text-[22px]">search</span>
+                                <input
+                                    class="w-full h-12 pr-11 pl-4 rounded-lg bg-transparent text-slate-900 placeholder:text-slate-400 font-body-md text-body-md focus:bg-white focus:ring-2 focus:ring-emerald-primary outline-none transition-all"
+                                    id="searchKeyword" placeholder="ابحث عن شركة، مصنع، خدمة، أو منتج سوري..."
+                                    type="text" />
+                            </div>
+                            <!-- Industry Category Dropdown -->
+                            <div class="md:col-span-3 relative flex items-center bg-slate-50 rounded-lg">
+                                <span
+                                    class="material-symbols-outlined text-slate-400 absolute right-3 pointer-events-none text-[20px]">category</span>
+                                <select
+                                    class="w-full h-12 pr-10 pl-3 rounded-lg bg-transparent text-slate-700 font-label-md text-label-md focus:bg-white focus:ring-2 focus:ring-emerald-primary outline-none appearance-none cursor-pointer"
+                                    id="searchSector">
+                                    <option value="">كافة القطاعات الصناعية والتجارية</option>
+                                    <option value="food">القسم الغذائي (1,420 شركة)</option>
+                                    <option value="chemical">القسم الكيميائي والبلاستيك (890)</option>
+                                    <option value="textile">القسم النسيجي والألبسة (1,150)</option>
+                                    <option value="engineering">الهندسة والمقاولات (760)</option>
+                                    <option value="shipping">الشحن والنقل والتخليص الجمركي</option>
+                                    <option value="packaging">الطباعة والتعبئة والتغليف</option>
+                                    <option value="agriculture">الإنتاج الزراعي ومستلزمات المزارع</option>
+                                    <option value="medical">الخدمات الطبية والمستشفيات</option>
+                                    <option value="automotive">السيارات والآليات وقطع الغيار</option>
+                                    <option value="it">الشبكات والتقانة والإلكترونيات</option>
+                                </select>
+                            </div>
+                            <!-- Province Dropdown -->
+                            <div class="md:col-span-2 relative flex items-center bg-slate-50 rounded-lg">
+                                <span
+                                    class="material-symbols-outlined text-slate-400 absolute right-3 pointer-events-none text-[20px]">location_on</span>
+                                <select
+                                    class="w-full h-12 pr-10 pl-3 rounded-lg bg-transparent text-slate-700 font-label-md text-label-md focus:bg-white focus:ring-2 focus:ring-emerald-primary outline-none appearance-none cursor-pointer"
+                                    id="searchProvince">
+                                    <option value="">جميع المحافظات</option>
+                                    <option value="damascus">دمشق العاصمة</option>
+                                    <option value="rif-dimashq">ريف دمشق (عدرا / صحنايا)</option>
+                                    <option value="aleppo">حلب الشهباء</option>
+                                    <option value="homs">حمص (حسياء الصناعية)</option>
+                                    <option value="hama">حماة</option>
+                                    <option value="latakia">اللاذقية</option>
+                                    <option value="tartus">طرطوس</option>
+                                    <option value="daraa">درعا</option>
+                                    <option value="sweida">السويداء</option>
+                                    <option value="deir-ez-zor">دير الزور</option>
+                                </select>
+                            </div>
+                            <!-- Submit Button -->
+                            <div class="md:col-span-2">
+                                <button
+                                    class="w-full h-12 rounded-lg bg-emerald-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-2 hover:bg-emerald-deep shadow-md transition-all active:scale-[0.98]"
+                                    type="submit">
+                                    <span class="material-symbols-outlined text-[20px]">manage_search</span>
+                                    <span>بحث متقدم</span>
+                                </button>
+                            </div>
+                        </form>
+                        <!-- Popular Quick Search Pills -->
+                        <div
+                            class="mt-4 pt-3 flex flex-wrap items-center gap-2 font-label-sm text-label-sm text-slate-500">
+                            <span class="flex items-center gap-1 text-slate-700 font-bold shrink-0">
+                                <span class="material-symbols-outlined text-gold-syrian text-[16px]">trending_up</span>
+                                الأكثر بحثاً:
+                            </span>
+                            <button
+                                class="quick-pill px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-surface hover:text-emerald-primary transition-colors"
+                                onclick="fillSearch('بن حسيب')">بن حسيب</button>
+                            <button
+                                class="quick-pill px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-surface hover:text-emerald-primary transition-colors"
+                                onclick="fillSearch('سبونتيني')">سبونتيني</button>
+                            <button
+                                class="quick-pill px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-surface hover:text-emerald-primary transition-colors"
+                                onclick="fillSearch('الميماس')">الميماس للتجارة</button>
+                            <button
+                                class="quick-pill px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-surface hover:text-emerald-primary transition-colors"
+                                onclick="fillSearch('تكنوباك')">تكنوباك آلات التعبئة</button>
+                            <button
+                                class="quick-pill px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-surface hover:text-emerald-primary transition-colors"
+                                onclick="fillSearch('كابلات كيلدا')">كابلات كيلدا</button>
+                            <button
+                                class="quick-pill px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-surface hover:text-emerald-primary transition-colors"
+                                onclick="fillSearch('زيوت كروما')">زيوت كروما</button>
+                            <button
+                                class="quick-pill px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-surface hover:text-emerald-primary transition-colors"
+                                onclick="fillSearch('بيتون أوتاد الجنوب')">بيتون أوتاد الجنوب</button>
+                            <button
+                                class="quick-pill px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-surface hover:text-emerald-primary transition-colors"
+                                onclick="fillSearch('بيبي روز')">بيبي روز لايت</button>
+                        </div>
+                    </div>
+                    <!-- Trust Metrics Bar Ribbon -->
+                    <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+                        <div
+                            class="stagger-item motion-card p-4 rounded-xl bg-surface-white/10 backdrop-blur-md flex items-center gap-3 shadow-sm">
+                            <div
+                                class="w-12 h-12 rounded-lg bg-emerald-primary/40 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-primary-fixed text-[26px]">map</span>
+                            </div>
+                            <div>
+                                <div
+                                    class="font-headline-xl text-headline-xl text-surface-white font-bold leading-none">
+                                    14+</div>
+                                <div class="font-label-sm text-label-sm text-slate-300 mt-1">محافظة سورية مغطاة</div>
+                            </div>
+                        </div>
+                        <div
+                            class="stagger-item motion-card p-4 rounded-xl bg-surface-white/10 backdrop-blur-md flex items-center gap-3 shadow-sm">
+                            <div
+                                class="w-12 h-12 rounded-lg bg-emerald-primary/40 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-primary-fixed text-[26px]">factory</span>
+                            </div>
+                            <div>
+                                <div
+                                    class="font-headline-xl text-headline-xl text-surface-white font-bold leading-none">
+                                    25,000+</div>
+                                <div class="font-label-sm text-label-sm text-slate-300 mt-1">شركة ومصنع مسجل</div>
+                            </div>
+                        </div>
+                        <div
+                            class="stagger-item motion-card p-4 rounded-xl bg-surface-white/10 backdrop-blur-md flex items-center gap-3 shadow-sm">
+                            <div
+                                class="w-12 h-12 rounded-lg bg-emerald-primary/40 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-primary-fixed text-[26px]">grid_view</span>
+                            </div>
+                            <div>
+                                <div
+                                    class="font-headline-xl text-headline-xl text-surface-white font-bold leading-none">
+                                    45+</div>
+                                <div class="font-label-sm text-label-sm text-slate-300 mt-1">قطاع تخصصي دقيق</div>
+                            </div>
+                        </div>
+                        <div
+                            class="stagger-item motion-card p-4 rounded-xl bg-surface-white/10 backdrop-blur-md flex items-center gap-3 shadow-sm">
+                            <div
+                                class="w-12 h-12 rounded-lg bg-gold-syrian/30 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-gold-amber text-[26px]">visibility</span>
+                            </div>
+                            <div>
+                                <div
+                                    class="font-headline-xl text-headline-xl text-surface-white font-bold leading-none">
+                                    25,413K+</div>
+                                <div class="font-label-sm text-label-sm text-slate-300 mt-1">زائر موثق للمنصة</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Popular Categories & Industries Grid -->
+            <section id="categories" data-reveal class="section-divider w-full py-16 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-margin">
+                    <!-- Section Header -->
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <div
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-surface text-emerald-primary font-label-sm text-label-sm mb-2">
+                                <span class="material-symbols-outlined text-[16px]">account_tree</span>
+                                <span>فهرس القطاعات الاقتصادية المعتمد</span>
+                            </div>
+                            <h2 class="font-headline-xl text-headline-xl text-slate-900">
+                                أبرز الأقسام والتخصصات الصناعية والتجارية
+                            </h2>
+                            <p class="font-body-md text-body-md text-slate-500 mt-1">
+                                تصفح خريطة الإنتاج السوري المصنفة وفق أحدث المعايير الصناعية للمصانع والشركات
+                            </p>
+                        </div>
+                        <a class="inline-flex items-center gap-2 text-emerald-primary hover:text-emerald-deep font-label-md text-label-md transition-colors self-start md:self-auto"
+                            href="#">
+                            <span>عرض كافة القطاعات (45 قسم تخصصي)</span>
+                            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                        </a>
+                    </div>
+                    <!-- Categories 12-Card Responsive Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                        <!-- Sector 1 -->
+                        <a class="group stagger-item motion-card p-5 rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                            href="#">
+                            <div class="flex items-start justify-between mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-emerald-surface text-emerald-primary flex items-center justify-center group-hover:bg-emerald-primary group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[26px]">restaurant</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-label-sm text-label-sm">1,420
+                                    شركة</span>
+                            </div>
+                            <div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 group-hover:text-emerald-primary transition-colors mb-1">
+                                    القسم الغذائي</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 line-clamp-2">مصانع الأغذية،
+                                    الكونسروة، الحلويات، الزيوت النباتية، والمشروبات الغازية.</p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm text-slate-400 group-hover:text-emerald-primary">
+                                <span>استعراض المنشآت</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                            </div>
+                        </a>
+                        <!-- Sector 2 -->
+                        <a class="group stagger-item motion-card p-5 rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                            href="#">
+                            <div class="flex items-start justify-between mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-emerald-surface text-emerald-primary flex items-center justify-center group-hover:bg-emerald-primary group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[26px]">science</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-label-sm text-label-sm">890
+                                    شركة</span>
+                            </div>
+                            <div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 group-hover:text-emerald-primary transition-colors mb-1">
+                                    القسم الكيميائي والبلاستيك</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 line-clamp-2">المنظفات والمطهرات،
+                                    البتروكيماويات، الأسمدة، الدهانات، وحبيبات البلاستيك.</p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm text-slate-400 group-hover:text-emerald-primary">
+                                <span>استعراض المنشآت</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                            </div>
+                        </a>
+                        <!-- Sector 3 -->
+                        <a class="group stagger-item motion-card p-5 rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                            href="#">
+                            <div class="flex items-start justify-between mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-emerald-surface text-emerald-primary flex items-center justify-center group-hover:bg-emerald-primary group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[26px]">styler</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-label-sm text-label-sm">1,150
+                                    شركة</span>
+                            </div>
+                            <div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 group-hover:text-emerald-primary transition-colors mb-1">
+                                    القسم النسيجي والألبسة</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 line-clamp-2">غزل ونسيج، قطنيات،
+                                    تريكو، ألبسة جاهزة، ومستلزمات خياطة ومطرزات.</p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm text-slate-400 group-hover:text-emerald-primary">
+                                <span>استعراض المنشآت</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                            </div>
+                        </a>
+                        <!-- Sector 4 -->
+                        <a class="group stagger-item motion-card p-5 rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                            href="#">
+                            <div class="flex items-start justify-between mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-emerald-surface text-emerald-primary flex items-center justify-center group-hover:bg-emerald-primary group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[26px]">construction</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-label-sm text-label-sm">760
+                                    شركة</span>
+                            </div>
+                            <div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 group-hover:text-emerald-primary transition-colors mb-1">
+                                    الهندسة والمقاولات</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 line-clamp-2">الخرسانة الجاهزة،
+                                    مقاولات البناء، المصاعد، والأعمال المعمارية والإنشائية.</p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm text-slate-400 group-hover:text-emerald-primary">
+                                <span>استعراض المنشآت</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                            </div>
+                        </a>
+                        <!-- Sector 5 -->
+                        <a class="group stagger-item motion-card p-5 rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                            href="#">
+                            <div class="flex items-start justify-between mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-emerald-surface text-emerald-primary flex items-center justify-center group-hover:bg-emerald-primary group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[26px]">local_shipping</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-label-sm text-label-sm">430
+                                    شركة</span>
+                            </div>
+                            <div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 group-hover:text-emerald-primary transition-colors mb-1">
+                                    الشحن والنقل والتخليص</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 line-clamp-2">شحن بري وبحري وجوي،
+                                    ترانزيت دولي، تخليص جمركي وخدمات لوجستية.</p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm text-slate-400 group-hover:text-emerald-primary">
+                                <span>استعراض المنشآت</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                            </div>
+                        </a>
+                        <!-- Sector 6 -->
+                        <a class="group stagger-item motion-card p-5 rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                            href="#">
+                            <div class="flex items-start justify-between mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-emerald-surface text-emerald-primary flex items-center justify-center group-hover:bg-emerald-primary group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[26px]">print</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-label-sm text-label-sm">520
+                                    شركة</span>
+                            </div>
+                            <div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 group-hover:text-emerald-primary transition-colors mb-1">
+                                    الطباعة والتعبئة والتغليف</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 line-clamp-2">آلات التعبئة، عبوات
+                                    الكرتون والورق، طباعة فلكسو، واللوازم الصناعية للمطابع.</p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm text-slate-400 group-hover:text-emerald-primary">
+                                <span>استعراض المنشآت</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                            </div>
+                        </a>
+                        <!-- Sector 7 -->
+                        <a class="group stagger-item motion-card p-5 rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                            href="#">
+                            <div class="flex items-start justify-between mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-emerald-surface text-emerald-primary flex items-center justify-center group-hover:bg-emerald-primary group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[26px]">agriculture</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-label-sm text-label-sm">680
+                                    شركة</span>
+                            </div>
+                            <div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 group-hover:text-emerald-primary transition-colors mb-1">
+                                    الإنتاج الزراعي ومستلزمات المزارع</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 line-clamp-2">أسمدة زراعية، بذور،
+                                    أعلاف ومداجن، بيوت بلاستيكية وأنظمة شبكات الري الحديث.</p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm text-slate-400 group-hover:text-emerald-primary">
+                                <span>استعراض المنشآت</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                            </div>
+                        </a>
+                        <!-- Sector 8 -->
+                        <a class="group stagger-item motion-card p-5 rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                            href="#">
+                            <div class="flex items-start justify-between mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-emerald-surface text-emerald-primary flex items-center justify-center group-hover:bg-emerald-primary group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[26px]">medical_services</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-label-sm text-label-sm">540
+                                    شركة</span>
+                            </div>
+                            <div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 group-hover:text-emerald-primary transition-colors mb-1">
+                                    الخدمات الطبية والتجهيزات</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 line-clamp-2">معامل الصناعات
+                                    الدوائية، المستلزمات المخبرية، أجهزة المشافي، والأدوية البيطرية.</p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm text-slate-400 group-hover:text-emerald-primary">
+                                <span>استعراض المنشآت</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                            </div>
+                        </a>
+                        <!-- Sector 9 -->
+                        <a class="group stagger-item motion-card p-5 rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                            href="#">
+                            <div class="flex items-start justify-between mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-emerald-surface text-emerald-primary flex items-center justify-center group-hover:bg-emerald-primary group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[26px]">directions_car</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-label-sm text-label-sm">610
+                                    شركة</span>
+                            </div>
+                            <div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 group-hover:text-emerald-primary transition-colors mb-1">
+                                    السيارات والآليات وقطع الغيار</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 line-clamp-2">وكلاء سيارات، إطارات
+                                    وزيوت محركات، قطع غيار، وصيانة هيدروليكية متخصصة.</p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm text-slate-400 group-hover:text-emerald-primary">
+                                <span>استعراض المنشآت</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                            </div>
+                        </a>
+                        <!-- Sector 10 -->
+                        <a class="group stagger-item motion-card p-5 rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                            href="#">
+                            <div class="flex items-start justify-between mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-emerald-surface text-emerald-primary flex items-center justify-center group-hover:bg-emerald-primary group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[26px]">router</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-label-sm text-label-sm">390
+                                    شركة</span>
+                            </div>
+                            <div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 group-hover:text-emerald-primary transition-colors mb-1">
+                                    الشبكات والتقانة والإلكترونيات</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 line-clamp-2">تصنيع لوحات الدوائر
+                                    المطبوعة (PCB)، أنظمة المراقبة والأمان، وشبكات الاتصال.</p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm text-slate-400 group-hover:text-emerald-primary">
+                                <span>استعراض المنشآت</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                            </div>
+                        </a>
+                        <!-- Sector 11 -->
+                        <a class="group stagger-item motion-card p-5 rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                            href="#">
+                            <div class="flex items-start justify-between mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-emerald-surface text-emerald-primary flex items-center justify-center group-hover:bg-emerald-primary group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[26px]">chair</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-label-sm text-label-sm">480
+                                    شركة</span>
+                            </div>
+                            <div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 group-hover:text-emerald-primary transition-colors mb-1">
+                                    المفروشات والتصميم الداخلي</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 line-clamp-2">أثاث وموبيليا، سجاد
+                                    وموكيت سوري، تصاميم يو بي في سي وديكورات معمارية.</p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm text-slate-400 group-hover:text-emerald-primary">
+                                <span>استعراض المنشآت</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                            </div>
+                        </a>
+                        <!-- Sector 12 -->
+                        <a class="group stagger-item motion-card p-5 rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                            href="#">
+                            <div class="flex items-start justify-between mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-emerald-surface text-emerald-primary flex items-center justify-center group-hover:bg-emerald-primary group-hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-[26px]">business_center</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-label-sm text-label-sm">370
+                                    شركة</span>
+                            </div>
+                            <div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 group-hover:text-emerald-primary transition-colors mb-1">
+                                    حلول الأعمال والتجارة الدولية</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 line-clamp-2">استيراد وتصدير، تحكيم
+                                    تجاري دولي، استشارات قانونية، ومكاتب تنظيم معارض.</p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm text-slate-400 group-hover:text-emerald-primary">
+                                <span>استعراض المنشآت</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <!-- Featured & VIP Syrian Enterprises Section -->
+            <section id="companies" data-reveal="left" class="section-divider w-full py-16 bg-surface-white">
+                <div class="max-w-7xl mx-auto px-margin">
+                    <!-- Section Header -->
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <div
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-surface text-gold-syrian font-label-sm text-label-sm mb-2">
+                                <span class="material-symbols-outlined text-[16px]">stars</span>
+                                <span>الشركات الذهبية المعتمدة VIP Business Registry</span>
+                            </div>
+                            <h2 class="font-headline-xl text-headline-xl text-slate-900">
+                                المنشآت والشركات السورية الرائدة
+                            </h2>
+                            <p class="font-body-md text-body-md text-slate-500 mt-1">
+                                شركات صناعية وتجارية موثقة ومعتمدة تملك سجلاً حافلاً بالجودة والموثوقية في السوق السورية
+                                والإقليمية
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="font-label-sm text-label-sm text-slate-500">تم التوثيق بواسطة مركز الأدلة
+                                التخصصية</span>
+                            <div class="w-2 h-2 rounded-full bg-mint-vibrant"></div>
+                        </div>
+                    </div>
+                    <!-- Real Verified Syrian Companies Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Company 1: بن حسيب -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative group">
+                            <div class="absolute top-4 left-4 flex items-center gap-1.5">
+                                <span
+                                    class="px-2.5 py-0.5 rounded bg-gold-surface text-gold-syrian font-label-sm text-label-sm flex items-center gap-1 font-bold">
+                                    <span class="material-symbols-outlined text-[14px]">workspace_premium</span> VIP
+                                </span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-emerald-surface text-emerald-primary font-label-sm text-label-sm flex items-center gap-0.5">
+                                    <span class="material-symbols-outlined text-[14px]">verified</span> موثق
+                                </span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div
+                                        class="w-14 h-14 rounded-lg bg-slate-100 flex items-center justify-center text-primary font-headline-md font-bold overflow-hidden shadow-inner">
+                                        <span
+                                            class="material-symbols-outlined text-[30px] text-emerald-primary">coffee</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-headline-md text-headline-md text-slate-900">شركة بن حسيب</h3>
+                                        <div
+                                            class="flex items-center gap-2 font-label-sm text-label-sm text-slate-500 mt-0.5">
+                                            <span class="flex items-center gap-0.5"><span
+                                                    class="material-symbols-outlined text-[14px]">location_on</span>
+                                                دمشق - سوريا</span>
+                                            <span>•</span>
+                                            <span class="text-emerald-primary font-semibold">القسم الغذائي</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="font-body-sm text-body-sm text-slate-600 line-clamp-2 mb-4">
+                                    رائدة صناعة القهوة الفاخرة والبن المطحون بمواصفات قياسية وتوزيع يغطي كافة أرجاء
+                                    الجمهورية العربية السورية.
+                                </p>
+                                <div
+                                    class="bg-slate-50 p-3 rounded-lg space-y-1.5 mb-5 font-label-sm text-label-sm text-slate-600">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">الهاتف:</span>
+                                        <span class="font-mono text-slate-800 font-bold" dir="ltr">011-882233</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">النشاط:</span>
+                                        <span>استيراد وتصنيع وتعبئة البن الفاخر</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a class="h-10 rounded-lg bg-emerald-surface text-emerald-primary hover:bg-emerald-primary hover:text-white font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors"
+                                    href="#">
+                                    <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                    <span>عرض الملف</span>
+                                </a>
+                                <a class="h-10 rounded-lg bg-emerald-primary text-white hover:bg-emerald-deep font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                                    href="https://wa.me/963993357111" target="_blank">
+                                    <span class="material-symbols-outlined text-[18px]">chat</span>
+                                    <span>واتساب مباشر</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Company 2: شركة الميماس للتجارة والصناعة -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative group">
+                            <div class="absolute top-4 left-4 flex items-center gap-1.5">
+                                <span
+                                    class="px-2.5 py-0.5 rounded bg-gold-surface text-gold-syrian font-label-sm text-label-sm flex items-center gap-1 font-bold">
+                                    <span class="material-symbols-outlined text-[14px]">workspace_premium</span> VIP
+                                </span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-emerald-surface text-emerald-primary font-label-sm text-label-sm flex items-center gap-0.5">
+                                    <span class="material-symbols-outlined text-[14px]">verified</span> موثق
+                                </span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div
+                                        class="w-14 h-14 rounded-lg bg-slate-100 flex items-center justify-center text-primary font-headline-md font-bold overflow-hidden shadow-inner">
+                                        <span
+                                            class="material-symbols-outlined text-[30px] text-emerald-primary">oil_barrel</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-headline-md text-headline-md text-slate-900">شركة الميماس
+                                            للتجارة والصناعة</h3>
+                                        <div
+                                            class="flex items-center gap-2 font-label-sm text-label-sm text-slate-500 mt-0.5">
+                                            <span class="flex items-center gap-0.5"><span
+                                                    class="material-symbols-outlined text-[14px]">location_on</span> حمص
+                                                - سوريا</span>
+                                            <span>•</span>
+                                            <span class="text-emerald-primary font-semibold">صناعات غذائية</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="font-body-sm text-body-sm text-slate-600 line-clamp-2 mb-4">
+                                    صناعة وتكرير الزيوت النباتية، المعكرونة، المواد التموينية والمنتجات الغذائية
+                                    الاستهلاكية بأحدث تقنيات الإنتاج.
+                                </p>
+                                <div
+                                    class="bg-slate-50 p-3 rounded-lg space-y-1.5 mb-5 font-label-sm text-label-sm text-slate-600">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">الهاتف:</span>
+                                        <span class="font-mono text-slate-800 font-bold" dir="ltr">031-224411</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">النشاط:</span>
+                                        <span>زيوت نباتية ومعكرونة وصناعات غذائية</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a class="h-10 rounded-lg bg-emerald-surface text-emerald-primary hover:bg-emerald-primary hover:text-white font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors"
+                                    href="#">
+                                    <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                    <span>عرض الملف</span>
+                                </a>
+                                <a class="h-10 rounded-lg bg-emerald-primary text-white hover:bg-emerald-deep font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                                    href="https://wa.me/963993357111" target="_blank">
+                                    <span class="material-symbols-outlined text-[18px]">chat</span>
+                                    <span>واتساب مباشر</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Company 3: شركة سبونتيني (Spontini) -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative group">
+                            <div class="absolute top-4 left-4 flex items-center gap-1.5">
+                                <span
+                                    class="px-2.5 py-0.5 rounded bg-gold-surface text-gold-syrian font-label-sm text-label-sm flex items-center gap-1 font-bold">
+                                    <span class="material-symbols-outlined text-[14px]">workspace_premium</span> VIP
+                                </span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-emerald-surface text-emerald-primary font-label-sm text-label-sm flex items-center gap-0.5">
+                                    <span class="material-symbols-outlined text-[14px]">verified</span> موثق
+                                </span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div
+                                        class="w-14 h-14 rounded-lg bg-slate-100 flex items-center justify-center text-primary font-headline-md font-bold overflow-hidden shadow-inner">
+                                        <span
+                                            class="material-symbols-outlined text-[30px] text-emerald-primary">bakery_dining</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-headline-md text-headline-md text-slate-900">شركة سبونتيني
+                                            (Spontini)</h3>
+                                        <div
+                                            class="flex items-center gap-2 font-label-sm text-label-sm text-slate-500 mt-0.5">
+                                            <span class="flex items-center gap-0.5"><span
+                                                    class="material-symbols-outlined text-[14px]">location_on</span>
+                                                دمشق وريفها</span>
+                                            <span>•</span>
+                                            <span class="text-emerald-primary font-semibold">بسكويت وحلويات</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="font-body-sm text-body-sm text-slate-600 line-clamp-2 mb-4">
+                                    تصنيع البسكويت المحشو، الويفر الفاخر والحلويات الجافة، وتوزيعها محلياً والتصدير إلى
+                                    الأسواق العربية.
+                                </p>
+                                <div
+                                    class="bg-slate-50 p-3 rounded-lg space-y-1.5 mb-5 font-label-sm text-label-sm text-slate-600">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">الهاتف:</span>
+                                        <span class="font-mono text-slate-800 font-bold" dir="ltr">011-543210</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">النشاط:</span>
+                                        <span>صناعات غذائية، بسكويت، ويفر وشوكولا</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a class="h-10 rounded-lg bg-emerald-surface text-emerald-primary hover:bg-emerald-primary hover:text-white font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors"
+                                    href="#">
+                                    <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                    <span>عرض الملف</span>
+                                </a>
+                                <a class="h-10 rounded-lg bg-emerald-primary text-white hover:bg-emerald-deep font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                                    href="https://wa.me/963993357111" target="_blank">
+                                    <span class="material-symbols-outlined text-[18px]">chat</span>
+                                    <span>واتساب مباشر</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Company 4: مجموعة المولوي لصناعة المنظفات -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative group">
+                            <div class="absolute top-4 left-4 flex items-center gap-1.5">
+                                <span
+                                    class="px-2.5 py-0.5 rounded bg-gold-surface text-gold-syrian font-label-sm text-label-sm flex items-center gap-1 font-bold">
+                                    <span class="material-symbols-outlined text-[14px]">workspace_premium</span> VIP
+                                </span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-emerald-surface text-emerald-primary font-label-sm text-label-sm flex items-center gap-0.5">
+                                    <span class="material-symbols-outlined text-[14px]">verified</span> موثق
+                                </span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div
+                                        class="w-14 h-14 rounded-lg bg-slate-100 flex items-center justify-center text-primary font-headline-md font-bold overflow-hidden shadow-inner">
+                                        <span
+                                            class="material-symbols-outlined text-[30px] text-emerald-primary">cleaning_services</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-headline-md text-headline-md text-slate-900">مجموعة المولوي
+                                            للكيماويات</h3>
+                                        <div
+                                            class="flex items-center gap-2 font-label-sm text-label-sm text-slate-500 mt-0.5">
+                                            <span class="flex items-center gap-0.5"><span
+                                                    class="material-symbols-outlined text-[14px]">location_on</span> حلب
+                                                / دمشق</span>
+                                            <span>•</span>
+                                            <span class="text-emerald-primary font-semibold">قسم كيميائي</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="font-body-sm text-body-sm text-slate-600 line-clamp-2 mb-4">
+                                    صناعة المنظفات الصناعية والمنزلية، المطهرات، والملمعات الكيماوية المعتمدة للمؤسسات
+                                    والمشافي والأسواق.
+                                </p>
+                                <div
+                                    class="bg-slate-50 p-3 rounded-lg space-y-1.5 mb-5 font-label-sm text-label-sm text-slate-600">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">الهاتف:</span>
+                                        <span class="font-mono text-slate-800 font-bold" dir="ltr">021-447812</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">النشاط:</span>
+                                        <span>منظفات، صابون، مواد تعقيم وملمعات</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a class="h-10 rounded-lg bg-emerald-surface text-emerald-primary hover:bg-emerald-primary hover:text-white font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors"
+                                    href="#">
+                                    <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                    <span>عرض الملف</span>
+                                </a>
+                                <a class="h-10 rounded-lg bg-emerald-primary text-white hover:bg-emerald-deep font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                                    href="https://wa.me/963993357111" target="_blank">
+                                    <span class="material-symbols-outlined text-[18px]">chat</span>
+                                    <span>واتساب مباشر</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Company 5: بيتون أوتاد الجنوب -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative group">
+                            <div class="absolute top-4 left-4 flex items-center gap-1.5">
+                                <span
+                                    class="px-2.5 py-0.5 rounded bg-gold-surface text-gold-syrian font-label-sm text-label-sm flex items-center gap-1 font-bold">
+                                    <span class="material-symbols-outlined text-[14px]">workspace_premium</span> VIP
+                                </span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-emerald-surface text-emerald-primary font-label-sm text-label-sm flex items-center gap-0.5">
+                                    <span class="material-symbols-outlined text-[14px]">verified</span> موثق
+                                </span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div
+                                        class="w-14 h-14 rounded-lg bg-slate-100 flex items-center justify-center text-primary font-headline-md font-bold overflow-hidden shadow-inner">
+                                        <span
+                                            class="material-symbols-outlined text-[30px] text-emerald-primary">domain</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-headline-md text-headline-md text-slate-900">شركة بيتون أوتاد
+                                            الجنوب</h3>
+                                        <div
+                                            class="flex items-center gap-2 font-label-sm text-label-sm text-slate-500 mt-0.5">
+                                            <span class="flex items-center gap-0.5"><span
+                                                    class="material-symbols-outlined text-[14px]">location_on</span>
+                                                درعا / دمشق</span>
+                                            <span>•</span>
+                                            <span class="text-emerald-primary font-semibold">هندسة ومقاولات</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="font-body-sm text-body-sm text-slate-600 line-clamp-2 mb-4">
+                                    إنتاج وتوريد الخرسانة الجاهزة بمختلف العيارات، تنفيذ الجسور، والأوتاد الخرسانية
+                                    للمشاريع الإنشائية الضخمة.
+                                </p>
+                                <div
+                                    class="bg-slate-50 p-3 rounded-lg space-y-1.5 mb-5 font-label-sm text-label-sm text-slate-600">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">الهاتف:</span>
+                                        <span class="font-mono text-slate-800 font-bold" dir="ltr">015-212345</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">النشاط:</span>
+                                        <span>خرسانة جاهزة، مواد بناء وحلول إنشائية</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a class="h-10 rounded-lg bg-emerald-surface text-emerald-primary hover:bg-emerald-primary hover:text-white font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors"
+                                    href="#">
+                                    <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                    <span>عرض الملف</span>
+                                </a>
+                                <a class="h-10 rounded-lg bg-emerald-primary text-white hover:bg-emerald-deep font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                                    href="https://wa.me/963993357111" target="_blank">
+                                    <span class="material-symbols-outlined text-[18px]">chat</span>
+                                    <span>واتساب مباشر</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Company 6: شركة تكنوباك (TechnoPack) -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative group">
+                            <div class="absolute top-4 left-4 flex items-center gap-1.5">
+                                <span
+                                    class="px-2.5 py-0.5 rounded bg-gold-surface text-gold-syrian font-label-sm text-label-sm flex items-center gap-1 font-bold">
+                                    <span class="material-symbols-outlined text-[14px]">workspace_premium</span> VIP
+                                </span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-emerald-surface text-emerald-primary font-label-sm text-label-sm flex items-center gap-0.5">
+                                    <span class="material-symbols-outlined text-[14px]">verified</span> موثق
+                                </span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div
+                                        class="w-14 h-14 rounded-lg bg-slate-100 flex items-center justify-center text-primary font-headline-md font-bold overflow-hidden shadow-inner">
+                                        <span
+                                            class="material-symbols-outlined text-[30px] text-emerald-primary">precision_manufacturing</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-headline-md text-headline-md text-slate-900">شركة تكنوباك في
+                                            سوريا</h3>
+                                        <div
+                                            class="flex items-center gap-2 font-label-sm text-label-sm text-slate-500 mt-0.5">
+                                            <span class="flex items-center gap-0.5"><span
+                                                    class="material-symbols-outlined text-[14px]">location_on</span>
+                                                عدرا الصناعية</span>
+                                            <span>•</span>
+                                            <span class="text-emerald-primary font-semibold">تعبئة وتغليف</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="font-body-sm text-body-sm text-slate-600 line-clamp-2 mb-4">
+                                    صناعة وتوريد خطوط الإنتاج وآلات التعبئة والتغليف الحديثة للسوائل، الحبوب، المساحيق،
+                                    والمواد الدوائية.
+                                </p>
+                                <div
+                                    class="bg-slate-50 p-3 rounded-lg space-y-1.5 mb-5 font-label-sm text-label-sm text-slate-600">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">الهاتف:</span>
+                                        <span class="font-mono text-slate-800 font-bold" dir="ltr">011-585220</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">النشاط:</span>
+                                        <span>آلات ومعدات وخطوط إنتاج متكاملة</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a class="h-10 rounded-lg bg-emerald-surface text-emerald-primary hover:bg-emerald-primary hover:text-white font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors"
+                                    href="#">
+                                    <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                    <span>عرض الملف</span>
+                                </a>
+                                <a class="h-10 rounded-lg bg-emerald-primary text-white hover:bg-emerald-deep font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                                    href="https://wa.me/963993357111" target="_blank">
+                                    <span class="material-symbols-outlined text-[18px]">chat</span>
+                                    <span>واتساب مباشر</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Company 7: كابلات كيلدا -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative group">
+                            <div class="absolute top-4 left-4 flex items-center gap-1.5">
+                                <span
+                                    class="px-2.5 py-0.5 rounded bg-gold-surface text-gold-syrian font-label-sm text-label-sm flex items-center gap-1 font-bold">
+                                    <span class="material-symbols-outlined text-[14px]">workspace_premium</span> VIP
+                                </span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-emerald-surface text-emerald-primary font-label-sm text-label-sm flex items-center gap-0.5">
+                                    <span class="material-symbols-outlined text-[14px]">verified</span> موثق
+                                </span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div
+                                        class="w-14 h-14 rounded-lg bg-slate-100 flex items-center justify-center text-primary font-headline-md font-bold overflow-hidden shadow-inner">
+                                        <span
+                                            class="material-symbols-outlined text-[30px] text-emerald-primary">cable</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-headline-md text-headline-md text-slate-900">شركة كابلات كيلدا
+                                        </h3>
+                                        <div
+                                            class="flex items-center gap-2 font-label-sm text-label-sm text-slate-500 mt-0.5">
+                                            <span class="flex items-center gap-0.5"><span
+                                                    class="material-symbols-outlined text-[14px]">location_on</span> حلب
+                                                / دمشق</span>
+                                            <span>•</span>
+                                            <span class="text-emerald-primary font-semibold">صناعات كهربائية</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="font-body-sm text-body-sm text-slate-600 line-clamp-2 mb-4">
+                                    صناعة الأسلاك والكابلات الكهربائية المعزولة، كابلات التوتر المنخفض والمتوسط، وكابلات
+                                    الشبكات المعتمدة.
+                                </p>
+                                <div
+                                    class="bg-slate-50 p-3 rounded-lg space-y-1.5 mb-5 font-label-sm text-label-sm text-slate-600">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">الهاتف:</span>
+                                        <span class="font-mono text-slate-800 font-bold" dir="ltr">021-264100</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">النشاط:</span>
+                                        <span>كابلات نحاسية وأسلاك طاقة وتحكم</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a class="h-10 rounded-lg bg-emerald-surface text-emerald-primary hover:bg-emerald-primary hover:text-white font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors"
+                                    href="#">
+                                    <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                    <span>عرض الملف</span>
+                                </a>
+                                <a class="h-10 rounded-lg bg-emerald-primary text-white hover:bg-emerald-deep font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                                    href="https://wa.me/963993357111" target="_blank">
+                                    <span class="material-symbols-outlined text-[18px]">chat</span>
+                                    <span>واتساب مباشر</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Company 8: كروما لتجارة وصناعة الزيوت المعدنية -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative group">
+                            <div class="absolute top-4 left-4 flex items-center gap-1.5">
+                                <span
+                                    class="px-2.5 py-0.5 rounded bg-gold-surface text-gold-syrian font-label-sm text-label-sm flex items-center gap-1 font-bold">
+                                    <span class="material-symbols-outlined text-[14px]">workspace_premium</span> VIP
+                                </span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-emerald-surface text-emerald-primary font-label-sm text-label-sm flex items-center gap-0.5">
+                                    <span class="material-symbols-outlined text-[14px]">verified</span> موثق
+                                </span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div
+                                        class="w-14 h-14 rounded-lg bg-slate-100 flex items-center justify-center text-primary font-headline-md font-bold overflow-hidden shadow-inner">
+                                        <span
+                                            class="material-symbols-outlined text-[30px] text-emerald-primary">oil_barrel</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-headline-md text-headline-md text-slate-900">شركة كروما للزيوت
+                                            والشحوم</h3>
+                                        <div
+                                            class="flex items-center gap-2 font-label-sm text-label-sm text-slate-500 mt-0.5">
+                                            <span class="flex items-center gap-0.5"><span
+                                                    class="material-symbols-outlined text-[14px]">location_on</span> حمص
+                                                - سوريا</span>
+                                            <span>•</span>
+                                            <span class="text-emerald-primary font-semibold">بتروكيماويات</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="font-body-sm text-body-sm text-slate-600 line-clamp-2 mb-4">
+                                    تصنيع وخلط الزيوت المعدنية عالية الجودة لمحركات البنزين والديزل، والشحوم الصناعية
+                                    للمعدات الثقيلة.
+                                </p>
+                                <div
+                                    class="bg-slate-50 p-3 rounded-lg space-y-1.5 mb-5 font-label-sm text-label-sm text-slate-600">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">الهاتف:</span>
+                                        <span class="font-mono text-slate-800 font-bold" dir="ltr">031-277890</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">النشاط:</span>
+                                        <span>زيوت هيدروليك وشحوم ومحسنات أداء</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a class="h-10 rounded-lg bg-emerald-surface text-emerald-primary hover:bg-emerald-primary hover:text-white font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors"
+                                    href="#">
+                                    <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                    <span>عرض الملف</span>
+                                </a>
+                                <a class="h-10 rounded-lg bg-emerald-primary text-white hover:bg-emerald-deep font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                                    href="https://wa.me/963993357111" target="_blank">
+                                    <span class="material-symbols-outlined text-[18px]">chat</span>
+                                    <span>واتساب مباشر</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Company 9: شركة بيبي روز لايت -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative group">
+                            <div class="absolute top-4 left-4 flex items-center gap-1.5">
+                                <span
+                                    class="px-2.5 py-0.5 rounded bg-gold-surface text-gold-syrian font-label-sm text-label-sm flex items-center gap-1 font-bold">
+                                    <span class="material-symbols-outlined text-[14px]">workspace_premium</span> VIP
+                                </span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-emerald-surface text-emerald-primary font-label-sm text-label-sm flex items-center gap-0.5">
+                                    <span class="material-symbols-outlined text-[14px]">verified</span> موثق
+                                </span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div
+                                        class="w-14 h-14 rounded-lg bg-slate-100 flex items-center justify-center text-primary font-headline-md font-bold overflow-hidden shadow-inner">
+                                        <span
+                                            class="material-symbols-outlined text-[30px] text-emerald-primary">clean_hands</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-headline-md text-headline-md text-slate-900">شركة بيبي روز لايت
+                                        </h3>
+                                        <div
+                                            class="flex items-center gap-2 font-label-sm text-label-sm text-slate-500 mt-0.5">
+                                            <span class="flex items-center gap-0.5"><span
+                                                    class="material-symbols-outlined text-[14px]">location_on</span>
+                                                دمشق - سوريا</span>
+                                            <span>•</span>
+                                            <span class="text-emerald-primary font-semibold">صناعات ورقية وصحية</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="font-body-sm text-body-sm text-slate-600 line-clamp-2 mb-4">
+                                    تصنيع حفاضات الأطفال والبالغين والورقيات الصحية والمحارم المعطرة وفق أحدث خطوط
+                                    الإنتاج الطبية المعقمة.
+                                </p>
+                                <div
+                                    class="bg-slate-50 p-3 rounded-lg space-y-1.5 mb-5 font-label-sm text-label-sm text-slate-600">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">الهاتف:</span>
+                                        <span class="font-mono text-slate-800 font-bold" dir="ltr">011-445588</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">النشاط:</span>
+                                        <span>منتجات ورقية استهلاكية ومستلزمات رعاية</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a class="h-10 rounded-lg bg-emerald-surface text-emerald-primary hover:bg-emerald-primary hover:text-white font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors"
+                                    href="#">
+                                    <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                    <span>عرض الملف</span>
+                                </a>
+                                <a class="h-10 rounded-lg bg-emerald-primary text-white hover:bg-emerald-deep font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                                    href="https://wa.me/963993357111" target="_blank">
+                                    <span class="material-symbols-outlined text-[18px]">chat</span>
+                                    <span>واتساب مباشر</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Footer Action in Featured Section -->
+                    <div class="mt-10 text-center">
+                        <a class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-100 hover:bg-emerald-surface text-slate-700 hover:text-emerald-primary font-headline-sm text-headline-sm transition-all shadow-sm"
+                            href="#">
+                            <span class="material-symbols-outlined text-[20px]">view_list</span>
+                            <span>تصفح كافة الشركات السورية الموثقة (25,000+ شركة)</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <!-- Syrian Provinces Directory Interactive Selector -->
+            <section id="provinces" data-reveal="right" class="section-divider w-full py-16 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-margin">
+                    <!-- Section Header -->
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <div
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-surface text-emerald-primary font-label-sm text-label-sm mb-2">
+                                <span class="material-symbols-outlined text-[16px]">travel_explore</span>
+                                <span>التغطية الجغرافية والمدن الصناعية</span>
+                            </div>
+                            <h2 class="font-headline-xl text-headline-xl text-slate-900">
+                                دليل المحافظات والمناطق الاقتصادية السورية
+                            </h2>
+                            <p class="font-body-md text-body-md text-slate-500 mt-1">
+                                وصول مباشر لشركات ومصانع كل محافظة مع تصنيف تخصصي لأهم المدن والمناطق الصناعية
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2 text-slate-500 font-label-sm text-label-sm">
+                            <span
+                                class="material-symbols-outlined text-[18px] text-emerald-primary">location_city</span>
+                            <span>14 محافظة سورية متصلة لحظياً</span>
+                        </div>
+                    </div>
+                    <!-- Provinces Cards Mosaic -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Damascus & Rif Dimashq -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-emerald-surface text-emerald-primary font-label-sm text-label-sm font-bold">العاصمة
+                                        والريف</span>
+                                    <span class="font-label-sm text-label-sm text-slate-500">8,450 منشأة</span>
+                                </div>
+                                <h3 class="font-headline-md text-headline-md text-slate-900 mb-2">دمشق وريف دمشق</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 leading-relaxed mb-4">
+                                    المركز المالي والتجاري الأكبر، ويضم المدن الصناعية الكبرى: مدينة عدرا الصناعية، حوش
+                                    بلاس، صحنايا، والسبينة.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 font-label-sm text-label-sm">
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">عدرا الصناعية</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">حوش بلاس</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">صحنايا</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">الحريقة</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">القابون</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 flex items-center justify-between">
+                                <a class="font-label-md text-label-md text-emerald-primary hover:underline flex items-center gap-1"
+                                    href="#">
+                                    <span>استكشاف شركات دمشق</span>
+                                    <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                                </a>
+                                <span class="material-symbols-outlined text-slate-300">apartment</span>
+                            </div>
+                        </div>
+                        <!-- Aleppo -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-gold-surface text-gold-syrian font-label-sm text-label-sm font-bold">عاصمة
+                                        الصناعة</span>
+                                    <span class="font-label-sm text-label-sm text-slate-500">6,120 منشأة</span>
+                                </div>
+                                <h3 class="font-headline-md text-headline-md text-slate-900 mb-2">حلب الشهباء</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 leading-relaxed mb-4">
+                                    قلعة الصناعة السورية الرائدة في الغزل والنسيج، الصابون الحلبي، الصناعات الهندسية،
+                                    والمدينة الصناعية بالشيخ نجار.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 font-label-sm text-label-sm">
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">الشيخ نجار</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">العرقوب</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">الشقيف</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">الكلاسة</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 flex items-center justify-between">
+                                <a class="font-label-md text-label-md text-emerald-primary hover:underline flex items-center gap-1"
+                                    href="#">
+                                    <span>استكشاف شركات حلب</span>
+                                    <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                                </a>
+                                <span class="material-symbols-outlined text-slate-300">precision_manufacturing</span>
+                            </div>
+                        </div>
+                        <!-- Homs -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-emerald-surface text-emerald-primary font-label-sm text-label-sm font-bold">عقدة
+                                        المواصلات والصناعات</span>
+                                    <span class="font-label-sm text-label-sm text-slate-500">3,340 منشأة</span>
+                                </div>
+                                <h3 class="font-headline-md text-headline-md text-slate-900 mb-2">حمص والوسط</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 leading-relaxed mb-4">
+                                    مدينة حسياء الصناعية الاستراتيجية، صناعات تكرير الزيوت، البتروكيماويات، المحروقات،
+                                    والصناعات الغذائية الكبرى.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 font-label-sm text-label-sm">
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">حسياء الصناعية</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">المنطقة الحرفية</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">طريق دمشق</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 flex items-center justify-between">
+                                <a class="font-label-md text-label-md text-emerald-primary hover:underline flex items-center gap-1"
+                                    href="#">
+                                    <span>استكشاف منشآت حمص</span>
+                                    <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                                </a>
+                                <span class="material-symbols-outlined text-slate-300">hub</span>
+                            </div>
+                        </div>
+                        <!-- Hama -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-emerald-surface text-emerald-primary font-label-sm text-label-sm font-bold">قلب
+                                        الإنتاج الزراعي</span>
+                                    <span class="font-label-sm text-label-sm text-slate-500">2,180 منشأة</span>
+                                </div>
+                                <h3 class="font-headline-md text-headline-md text-slate-900 mb-2">حماة</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 leading-relaxed mb-4">
+                                    صناعات السمن الحيواني والحلويات، تصنيع الأخشاب والحديد، الصناعات الغذائية والأعلاف
+                                    الحيوانية والمداجن.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 font-label-sm text-label-sm">
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">صناعية حماة</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">محردة</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">سلمية</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 flex items-center justify-between">
+                                <a class="font-label-md text-label-md text-emerald-primary hover:underline flex items-center gap-1"
+                                    href="#">
+                                    <span>استكشاف شركات حماة</span>
+                                    <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                                </a>
+                                <span class="material-symbols-outlined text-slate-300">spa</span>
+                            </div>
+                        </div>
+                        <!-- Coastal (Latakia & Tartus) -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-emerald-surface text-emerald-primary font-label-sm text-label-sm font-bold">بوابة
+                                        التجارة والموانئ</span>
+                                    <span class="font-label-sm text-label-sm text-slate-500">2,890 منشأة</span>
+                                </div>
+                                <h3 class="font-headline-md text-headline-md text-slate-900 mb-2">الساحل (اللاذقية
+                                    وطرطوس)</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 leading-relaxed mb-4">
+                                    مرفأ اللاذقية ومرفأ طرطوس، شركات التخليص الجمركي والشحن البحري والترانزيت، وصناعات
+                                    الحمضيات والتبغ والكونسروة.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 font-label-sm text-label-sm">
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">مرفأ اللاذقية</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">مرفأ طرطوس</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">بانياس</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 flex items-center justify-between">
+                                <a class="font-label-md text-label-md text-emerald-primary hover:underline flex items-center gap-1"
+                                    href="#">
+                                    <span>استكشاف الساحل السوري</span>
+                                    <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                                </a>
+                                <span class="material-symbols-outlined text-slate-300">directions_boat</span>
+                            </div>
+                        </div>
+                        <!-- Southern & Eastern Region -->
+                        <div
+                            class="stagger-item motion-card rounded-xl bg-surface-white p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-emerald-surface text-emerald-primary font-label-sm text-label-sm font-bold">المحافظات
+                                        الجنوبية والشرقية</span>
+                                    <span class="font-label-sm text-label-sm text-slate-500">2,410 منشأة</span>
+                                </div>
+                                <h3 class="font-headline-md text-headline-md text-slate-900 mb-2">درعا، السويداء، دير
+                                    الزور، الحسكة</h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 leading-relaxed mb-4">
+                                    الصناعات الزراعية، الكونسروة، السجاد اليدوي، الحبوب والمحاصيل الاستراتيجية، ومشاريع
+                                    البناء والإسمنت.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 font-label-sm text-label-sm">
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">درعا</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">السويداء</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">القامشلي</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">دير الزور</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 flex items-center justify-between">
+                                <a class="font-label-md text-label-md text-emerald-primary hover:underline flex items-center gap-1"
+                                    href="#">
+                                    <span>استكشاف باقي المحافظات</span>
+                                    <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                                </a>
+                                <span class="material-symbols-outlined text-slate-300">terrain</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Downloadable Official PDF Directories Section -->
+            <section id="directories" data-reveal="zoom" class="section-divider w-full py-16 bg-surface-white">
+                <div class="max-w-7xl mx-auto px-margin">
+                    <div class="rounded-2xl bg-slate-900 text-white p-8 md:p-12 relative overflow-hidden shadow-xl">
+                        <!-- Background Ambient Accents -->
+                        <div
+                            class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-emerald-primary/30 blur-3xl pointer-events-none">
+                        </div>
+                        <div
+                            class="absolute left-10 -top-20 w-60 h-60 rounded-full bg-gold-amber/20 blur-3xl pointer-events-none">
+                        </div>
+                        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <div
+                                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-primary-fixed font-label-sm text-label-sm">
+                                    <span class="material-symbols-outlined text-[16px]">cloud_download</span>
+                                    <span>الإصدار التوثيقي لعام 2025/2026</span>
+                                </div>
+                                <h2 class="font-headline-xl text-headline-xl text-white">
+                                    تحميل الأدلة الرسمية لقطاع الأعمال السوري بصيغة PDF
+                                </h2>
+                                <p class="font-body-md text-body-md text-slate-300 max-w-2xl leading-relaxed">
+                                    وفّر على فريق مشترياتك وشركائك عناء البحث. حمّل النسخ الإلكترونية المحدثة من فهارس
+                                    المصانع والشركات السورية، مع بيانات الاتصال المباشرة والعناوين الدقيقة.
+                                </p>
+                                <div class="flex flex-wrap gap-4 pt-2 font-label-sm text-label-sm text-slate-400">
+                                    <span class="flex items-center gap-1"><span
+                                            class="material-symbols-outlined text-emerald-primary text-[18px]">check_circle</span>
+                                        فهرسة هجائية كاملة</span>
+                                    <span class="flex items-center gap-1"><span
+                                            class="material-symbols-outlined text-emerald-primary text-[18px]">check_circle</span>
+                                        أرقام الهواتف والواتساب</span>
+                                    <span class="flex items-center gap-1"><span
+                                            class="material-symbols-outlined text-emerald-primary text-[18px]">check_circle</span>
+                                        خريطة المدن الصناعية</span>
+                                </div>
+                            </div>
+                            <!-- Download Action Cards -->
+                            <div class="lg:col-span-5 flex flex-col gap-3">
+                                <!-- PDF Download 1 -->
+                                <a class="p-4 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-md flex items-center justify-between gap-3 group transition-all"
+                                    href="#">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-12 h-12 rounded-lg bg-emerald-primary flex items-center justify-center text-white shrink-0">
+                                            <span class="material-symbols-outlined text-[24px]">menu_book</span>
+                                        </div>
+                                        <div>
+                                            <div
+                                                class="font-headline-sm text-headline-sm text-white group-hover:text-primary-fixed transition-colors">
+                                                الدليل التجاري والصناعي السوري الشامل</div>
+                                            <div class="font-label-sm text-label-sm text-slate-400">ملف PDF كامل • 45
+                                                ميغابايت • الإصدار الذهبي</div>
+                                        </div>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-white/70 group-hover:text-white text-[24px]">download</span>
+                                </a>
+                                <!-- PDF Download 2 -->
+                                <a class="p-4 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-md flex items-center justify-between gap-3 group transition-all"
+                                    href="#">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-12 h-12 rounded-lg bg-gold-syrian flex items-center justify-center text-white shrink-0">
+                                            <span class="material-symbols-outlined text-[24px]">picture_as_pdf</span>
+                                        </div>
+                                        <div>
+                                            <div
+                                                class="font-headline-sm text-headline-sm text-white group-hover:text-gold-amber transition-colors">
+                                                كتالوج المصانع والمدن الصناعية المتخصصة</div>
+                                            <div class="font-label-sm text-label-sm text-slate-400">ملف PDF متخصص • 28
+                                                ميغابايت • بيانات المدن الصناعية</div>
+                                        </div>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-white/70 group-hover:text-white text-[24px]">download</span>
+                                </a>
+                                <!-- PDF Download 3 -->
+                                <a class="p-4 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-md flex items-center justify-between gap-3 group transition-all"
+                                    href="#">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-12 h-12 rounded-lg bg-slate-700 flex items-center justify-center text-white shrink-0">
+                                            <span class="material-symbols-outlined text-[24px]">badge</span>
+                                        </div>
+                                        <div>
+                                            <div
+                                                class="font-headline-sm text-headline-sm text-white group-hover:text-slate-200 transition-colors">
+                                                الملف التعريفي لمركز الأدلة التخصصية</div>
+                                            <div class="font-label-sm text-label-sm text-slate-400">فريق المتميز للتسويق
+                                                الإلكتروني • نبذة وخدمات الدليل</div>
+                                        </div>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-white/70 group-hover:text-white text-[24px]">download</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- High Impact Call to Action ( هل شركتك مسجلة في دليل سوريا؟ ) -->
+            <section id="add-company" data-reveal="left" class="section-divider w-full py-16 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-margin">
+                    <div
+                        class="relative rounded-2xl bg-gradient-to-r from-emerald-deep via-primary to-emerald-primary text-on-primary p-8 md:p-14 overflow-hidden shadow-2xl">
+                        <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-gold-amber/20 blur-3xl"></div>
+                        <div class="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-mint-vibrant/20 blur-3xl">
+                        </div>
+                        <div class="relative max-w-3xl space-y-5">
+                            <div
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-primary-fixed font-label-sm text-label-sm">
+                                <span class="material-symbols-outlined text-[16px]">add_business</span>
+                                <span>بوابة تسجيل الشركات والمصانع السورية</span>
+                            </div>
+                            <h2 class="font-headline-xl text-headline-xl text-surface-white font-bold leading-snug">
+                                هل شركتك مسجلة في دليل سوريا التجاري والصناعي؟
+                            </h2>
+                            <p class="font-body-lg text-body-lg text-slate-200 leading-relaxed font-normal">
+                                انضم لأكثر من 25,000 منشأة سورية وافتح آفاق أعمال جديدة محلياً وعربياً ودولياً. احصل على
+                                ملف رقمي متكامل، ظهور في محركات البحث العالمية، وتوثيق موثوق لعلامتك التجارية.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-4 pt-4">
+                                <a class="px-8 py-3.5 rounded-lg bg-surface-white text-primary hover:bg-slate-100 font-headline-sm text-headline-sm shadow-lg transition-all active:scale-[0.98] flex items-center gap-2"
+                                    href="#">
+                                    <span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+                                    <span>أضف شركتك الآن مجاناً</span>
+                                </a>
+                                <a class="px-8 py-3.5 rounded-lg bg-gold-syrian text-white hover:bg-gold-amber font-headline-sm text-headline-sm shadow-lg transition-all active:scale-[0.98] flex items-center gap-2"
+                                    href="#">
+                                    <span class="material-symbols-outlined text-[20px]">workspace_premium</span>
+                                    <span>ترقية الحساب إلى VIP</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Latest Business Articles & Commercial Insights Section -->
+            <section id="articles" data-reveal="right" class="section-divider w-full py-16 bg-surface-white">
+                <div class="max-w-7xl mx-auto px-margin">
+                    <!-- Header -->
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <div
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-surface text-emerald-primary font-label-sm text-label-sm mb-2">
+                                <span class="material-symbols-outlined text-[16px]">newspaper</span>
+                                <span>المقالات والأخبار الاقتصادية</span>
+                            </div>
+                            <h2 class="font-headline-xl text-headline-xl text-slate-900">
+                                أحدث التقارير والمعارض التجارية في سوريا
+                            </h2>
+                            <p class="font-body-md text-body-md text-slate-500 mt-1">
+                                متابعة مستمرة لواقع الصناعة السورية، المعارض الدولية، وفرص التصدير الإقليمية
+                            </p>
+                        </div>
+                        <a class="inline-flex items-center gap-1 text-emerald-primary hover:text-emerald-deep font-label-md text-label-md"
+                            href="#">
+                            <span>أرشيف المقالات والتقارير</span>
+                            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                        </a>
+                    </div>
+                    <!-- Articles Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Article 1 -->
+                        <article
+                            class="stagger-item motion-card rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between">
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 font-label-sm text-label-sm text-slate-400 mb-3">
+                                    <span class="text-emerald-primary font-semibold">معارض وتجارة</span>
+                                    <span>•</span>
+                                    <span>15 مايو 2025</span>
+                                </div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 hover:text-emerald-primary transition-colors mb-3 leading-snug">
+                                    معرض دمشق الدولي وملتقيات التصدير السوري: الفرص الواعدة للمصانع الوطنية
+                                </h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 leading-relaxed line-clamp-3">
+                                    استعراض لأبرز التحضيرات الخاصة بالدورة القادمة لمعرض دمشق الدولي بمشاركة وفود تجارية
+                                    عربية وأجنبية لفتح قنوات التصدير للصناعات الغذائية والنسيجية.
+                                </p>
+                            </div>
+                            <div
+                                class="px-6 py-4 bg-slate-50 flex items-center justify-between font-label-sm text-label-sm text-slate-500">
+                                <span class="flex items-center gap-1"><span
+                                        class="material-symbols-outlined text-[16px] text-slate-400">person</span> مركز
+                                    الأدلة التخصصية</span>
+                                <span class="text-emerald-primary font-bold">قراءة التقرير</span>
+                            </div>
+                        </article>
+                        <!-- Article 2 -->
+                        <article
+                            class="stagger-item motion-card rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between">
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 font-label-sm text-label-sm text-slate-400 mb-3">
+                                    <span class="text-emerald-primary font-semibold">صناعات غذائية</span>
+                                    <span>•</span>
+                                    <span>28 أبريل 2025</span>
+                                </div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 hover:text-emerald-primary transition-colors mb-3 leading-snug">
+                                    معرض الصناعات الغذائية السورية (سيلا): الجودة التنافسية تقتحم الأسواق الخارجية
+                                </h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 leading-relaxed line-clamp-3">
+                                    تسليط الضوء على إنجازات معامل الكونسروة، الزيوت النباتية، والحلويات السورية
+                                    ومشاركتها في المعارض التخصصية مع التركيز على شهادات الجودة العالمية.
+                                </p>
+                            </div>
+                            <div
+                                class="px-6 py-4 bg-slate-50 flex items-center justify-between font-label-sm text-label-sm text-slate-500">
+                                <span class="flex items-center gap-1"><span
+                                        class="material-symbols-outlined text-[16px] text-slate-400">person</span> قسم
+                                    الدراسات الاقتصادية</span>
+                                <span class="text-emerald-primary font-bold">قراءة التقرير</span>
+                            </div>
+                        </article>
+                        <!-- Article 3 -->
+                        <article
+                            class="stagger-item motion-card rounded-xl bg-surface-white shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between">
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 font-label-sm text-label-sm text-slate-400 mb-3">
+                                    <span class="text-emerald-primary font-semibold">تكنولوجيا وتغليف</span>
+                                    <span>•</span>
+                                    <span>10 أبريل 2025</span>
+                                </div>
+                                <h3
+                                    class="font-headline-md text-headline-md text-slate-900 hover:text-emerald-primary transition-colors mb-3 leading-snug">
+                                    أتمتة خطوط التعبئة والتغليف الحديثة وأثرها على كفاءة المنتج الصناعي السوري
+                                </h3>
+                                <p class="font-body-sm text-body-sm text-slate-500 leading-relaxed line-clamp-3">
+                                    كيف أسهمت التقنيات المؤتمتة ومعدات التعبئة الحديثة المصنعة محلياً في رفع الطاقة
+                                    الإنتاجية وتخفيض الفاقد للمصانع والورش الإنتاجية.
+                                </p>
+                            </div>
+                            <div
+                                class="px-6 py-4 bg-slate-50 flex items-center justify-between font-label-sm text-label-sm text-slate-500">
+                                <span class="flex items-center gap-1"><span
+                                        class="material-symbols-outlined text-[16px] text-slate-400">person</span> وحدة
+                                    التوثيق الصناعي</span>
+                                <span class="text-emerald-primary font-bold">قراءة التقرير</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const progress = document.createElement('div');
+                    progress.className = 'scroll-progress';
+                    document.body.appendChild(progress);
+
+                    const updateProgress = () => {
+                        const doc = document.documentElement;
+                        const max = doc.scrollHeight - doc.clientHeight;
+                        progress.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : '0%';
+                    };
+                    window.addEventListener('scroll', updateProgress, { passive: true });
+                    updateProgress();
+
+                    const revealObserver = new IntersectionObserver((entries, observer) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.12, rootMargin: '0px 0px -70px 0px' });
+
+                    document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+
+                    document.querySelectorAll('[data-reveal] .stagger-item').forEach(el => {
+                        // Cards inherit their parent's stagger timing.
+                    });
+
+                    const menu = document.getElementById('mobileMenu');
+                    const menuButton = document.querySelector('header button.lg\\:hidden');
+                    if (menuButton && menu) {
+                        menuButton.addEventListener('click', () => {
+                            const open = menu.classList.toggle('open');
+                            menuButton.setAttribute('aria-expanded', String(open));
+                            const icon = menuButton.querySelector('.material-symbols-outlined');
+                            if (icon) icon.textContent = open ? 'close' : 'menu';
+                        });
+                        menu.querySelectorAll('.mobile-nav-link').forEach(link => {
+                            link.addEventListener('click', () => {
+                                menu.classList.remove('open');
+                                menuButton.setAttribute('aria-expanded', 'false');
+                                const icon = menuButton.querySelector('.material-symbols-outlined');
+                                if (icon) icon.textContent = 'menu';
+                            });
+                        });
+                    }
+
+                    // Add a subtle pointer-follow effect to interactive cards on desktop.
+                    if (window.matchMedia('(pointer:fine)').matches) {
+                        document.querySelectorAll('.motion-card').forEach(card => {
+                            card.addEventListener('pointermove', e => {
+                                const r = card.getBoundingClientRect();
+                                const x = ((e.clientX - r.left) / r.width - .5) * 4;
+                                const y = ((e.clientY - r.top) / r.height - .5) * -4;
+                                card.style.transform = `translateY(-8px) rotateX(${y}deg) rotateY(${x}deg)`;
+                            });
+                            card.addEventListener('pointerleave', () => {
+                                card.style.transform = '';
+                            });
+                        });
+                    }
+
+                    // Smoothly focus the search field when a quick search chip is selected.
+                    document.querySelectorAll('.quick-pill').forEach(button => {
+                        button.addEventListener('click', () => {
+                            const input = document.getElementById('searchKeyword');
+                            if (input) setTimeout(() => input.focus(), 120);
+                        });
+                    });
+                });
+            </script>
+            <!-- Inline Script for Micro-Interactions -->
+            <script>
+                function fillSearch(term) {
+                    const input = document.getElementById('searchKeyword');
+                    if (input) {
+                        input.value = term;
+                        input.focus();
+                    }
+                }
+
+                function triggerSearchAlert() {
+                    const keyword = document.getElementById('searchKeyword').value;
+                    const sector = document.getElementById('searchSector').value;
+                    const province = document.getElementById('searchProvince').value;
+
+                    const details = [];
+                    if (keyword) details.push('الكلمة: ' + keyword);
+                    if (sector) details.push('القطاع: ' + sector);
+                    if (province) details.push('المحافظة: ' + province);
+
+                    const msg = details.length > 0
+                        ? 'جاري البحث في قاعدة بيانات دليل سوريا عن:\n' + details.join(' | ')
+                        : 'يرجى إدخال اسم الشركة أو اختيار القطاع والمحافظة للبحث.';
+
+                    alert(msg);
+                }
+            </script>
+        </div>
+    </main>
+    <footer id="contact" class="w-full bg-surface-white text-on-surface shadow-[0_-1px_8px_rgba(15,23,42,0.03)]">
+        <div class="w-full px-margin py-space-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl">
+            <div class="lg:col-span-2 space-y-space-md">
+                <div class="flex items-center gap-space-sm"><img alt="DaleelSy Modern Logo"
+                        class="h-8 w-auto object-contain"
+                        src="https://lh3.googleusercontent.com/aida/AEtjO1Vb-2VzCfZCTkRWd-owaENjpDa6WYlN1rfgZCb-W8qNtz9WrzorEAiT-LQy6QKbwRk6IhKLBMMNlNtan2mkgus37Y5sFktKstob7BmM9bky2tc7RvD9f8GWoMWu3XsvQ9yGfXwTPqQDN3eX-4MUpA8HcpeuJcGOWk48GRJ3Qf3hfP3A1zFUB8cn44beXhzBlejHboYZFxWxeQ4cKcpRPiIGAqIVagBwGAUIEU2c4_1L8BqhYYuqm1P7Dg" /><span
+                        class="font-headline-md text-headline-md text-primary">دليل سوريا التجاري والصناعي</span></div>
+                <p class="font-body-sm text-body-sm text-slate-500 max-w-md leading-relaxed">المنصة المعتمدة الأولى
+                    لقطاع الأعمال في الجمهورية العربية السورية. صادر عن فريق المتميز للتسويق الإلكتروني - مركز الأدلة
+                    التخصصية (2012 - 2026). نوثق وندعم الهوية الصناعية والتجارية عبر أحدث معايير الفهرسة الذكية.</p>
+                <div class="flex items-center gap-space-sm pt-space-xs">
+                    <div
+                        class="px-space-sm py-1 rounded bg-emerald-surface text-emerald-primary font-label-sm text-label-sm flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[16px]">verified</span><span>دليل معتمد وموثق</span>
+                    </div>
+                    <div
+                        class="px-space-sm py-1 rounded bg-gold-surface text-gold-syrian font-label-sm text-label-sm flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[16px]">workspace_premium</span><span>VIP Business
+                            Registry</span></div>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-headline-sm text-headline-sm text-primary mb-space-md">دليل المحافظات</h4>
+                <ul class="space-y-space-xs font-body-sm text-body-sm text-slate-500">
+                    <li class="flex items-center gap-space-xs hover:text-primary transition-colors cursor-pointer"><span
+                            class="material-symbols-outlined text-[14px] text-slate-400">location_on</span><span>دمشق
+                            وريفها</span></li>
+                    <li class="flex items-center gap-space-xs hover:text-primary transition-colors cursor-pointer"><span
+                            class="material-symbols-outlined text-[14px] text-slate-400">location_on</span><span>حلب
+                            وعاصمة الصناعة</span></li>
+                    <li class="flex items-center gap-space-xs hover:text-primary transition-colors cursor-pointer"><span
+                            class="material-symbols-outlined text-[14px] text-slate-400">location_on</span><span>حمص
+                            وحماة</span></li>
+                    <li class="flex items-center gap-space-xs hover:text-primary transition-colors cursor-pointer"><span
+                            class="material-symbols-outlined text-[14px] text-slate-400">location_on</span><span>الساحل
+                            (اللاذقية وطرطوس)</span></li>
+                    <li class="flex items-center gap-space-xs hover:text-primary transition-colors cursor-pointer"><span
+                            class="material-symbols-outlined text-[14px] text-slate-400">location_on</span><span>المنطقة
+                            الجنوبية (درعا، السويداء، القنيطرة)</span></li>
+                    <li class="flex items-center gap-space-xs hover:text-primary transition-colors cursor-pointer"><span
+                            class="material-symbols-outlined text-[14px] text-slate-400">location_on</span><span>المنطقة
+                            الشرقية والشمالية (إدلب، دير الزور، الرقة، الحسكة)</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-headline-sm text-headline-sm text-primary mb-space-md">القطاعات الحيوية</h4>
+                <ul class="space-y-space-xs font-body-sm text-body-sm text-slate-500">
+                    <li class="hover:text-primary transition-colors cursor-pointer">الصناعات الغذائية والزراعية</li>
+                    <li class="hover:text-primary transition-colors cursor-pointer">الصناعات الكيميائية والدوائية</li>
+                    <li class="hover:text-primary transition-colors cursor-pointer">الغزل والنسيج والألبسة</li>
+                    <li class="hover:text-primary transition-colors cursor-pointer">الهندسة والمقاولات والإنشاءات</li>
+                    <li class="hover:text-primary transition-colors cursor-pointer">الشحن والتخليص الجمركي</li>
+                    <li class="hover:text-primary transition-colors cursor-pointer">التعبئة والتغليف والورق</li>
+                    <li class="hover:text-primary transition-colors cursor-pointer">الإلكترونيات والتقانة والاتصالات
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-headline-sm text-headline-sm text-primary mb-space-md">روابط سريعة والدعم</h4>
+                <ul class="space-y-space-xs font-body-sm text-body-sm text-slate-500 mb-space-md">
+                    <li class="hover:text-primary transition-colors cursor-pointer">إضافة وتوثيق منشأة تجارية</li>
+                    <li class="hover:text-primary transition-colors cursor-pointer">تحميل كتالوج الدليل الشامل PDF</li>
+                    <li class="hover:text-primary transition-colors cursor-pointer">الاشتراكات والترقية الذهبية VIP</li>
+                    <li class="hover:text-primary transition-colors cursor-pointer">الأسئلة الأكثر شيوعاً</li>
+                    <li class="hover:text-primary transition-colors cursor-pointer">شروط الاستخدام وسياسة الخصوصية</li>
+                </ul>
+                <div class="space-y-space-xs">
+                    <div class="font-label-sm text-label-sm text-slate-700">التواصل المباشر:</div><a
+                        class="inline-flex items-center gap-space-xs text-primary font-label-md text-label-md hover:underline"
+                        dir="ltr" href="https://wa.me/963993357111" target="_blank"><span
+                            class="material-symbols-outlined text-[16px]">call</span><span>+963 993 357 111</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="bg-slate-50 py-space-md">
+            <div
+                class="w-full px-margin flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-slate-500">
+                <p>© 2012 - 2026 دليل سوريا التجاري والصناعي (DaleelSy). جميع الحقوق محفوظة لمركز الأدلة التخصصية.</p>
+                <div class="flex items-center gap-space-md"><a class="hover:text-primary transition-colors"
+                        href="#">الرئيسية</a><a class="hover:text-primary transition-colors" href="#">فهرس
+                        القطاعات</a><a class="hover:text-primary transition-colors" href="#">سياسة الخصوصية</a><a
+                        class="hover:text-primary transition-colors" href="#">الدعم الفني</a></div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
